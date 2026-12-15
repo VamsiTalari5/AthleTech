@@ -1,0 +1,4 @@
+MoveNet.SinglePose Lightning, int8 TFLite model by Google
+Authors: Francois Belletti, Ard Oerlemans, Yu-Hui Chen, Ronny Votel
+License: Apache License 2.0
+Source: https://www.kaggle.com/models/google/movenet/tfLite/singlepose-lightning-tflite-int8/1
