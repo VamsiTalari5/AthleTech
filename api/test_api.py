@@ -1,8 +1,9 @@
-import os, tempfile, unittest
+import os, unittest
 from fastapi.testclient import TestClient
 
-folder = tempfile.TemporaryDirectory()
-os.environ["ATHLETE_DB"] = os.path.join(folder.name, "test.db")
+if not os.getenv("TEST_DATABASE_URL"):
+    raise RuntimeError("Provide a disposable TEST_DATABASE_URL")
+os.environ["DATABASE_URL"] = os.environ["TEST_DATABASE_URL"]
 from api.main import app
 
 client = TestClient(app)
@@ -16,6 +17,7 @@ class JournalTests(unittest.TestCase):
         return {"Authorization":"Bearer "+token}
 
     def test_isolation(self):
+        self.assertEqual(client.get("/health").status_code,200)
         a,b = self.profile("runner"),self.profile("jumper")
         for value in [-1,1.5,0]:
             self.assertEqual(client.post("/results",headers=a,json={"kind":"situps","value":value}).status_code,422)
