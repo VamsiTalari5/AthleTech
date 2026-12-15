@@ -10,6 +10,10 @@ Choose **Try offline demo** to explore a sample journal. Start a test, review th
 
 [ARM64 APK builds](https://github.com/VamsiTalari5/AthleTech/actions/workflows/apk.yml) · [Presentation assets](https://github.com/VamsiTalari5/AthleTech/tree/main/docs)
 
+<img src="docs/welcome.png" width="260" alt="Offline demo entry"> <img src="docs/journal.png" width="260" alt="Sample test results and trends">
+
+[Watch the offline journal walkthrough](docs/walkthrough.webm) · Expo web preview with synthetic data. The camera requires the Android build.
+
 ## Start here
 
 - [Installation, architecture diagram and field validation](docs/guide.md)
