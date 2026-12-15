@@ -1,0 +1,39 @@
+name: Interview APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/apk.yml', 'App.js', 'Assessment.js', 'modules/**', '*.mjs']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+      NODE_ENV: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm install --include=dev --no-audit --no-fund
+      - run: node --test tests/*.test.mjs
+      - run: npx expo prebuild --platform android --no-install
+      - run: bash gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=2 --stacktrace
+        working-directory: android
+      - run: |
+          cp android/app/build/outputs/apk/release/app-release.apk AthleTech.apk
+          unzip -l AthleTech.apk | grep athletech_movenet
+          sha256sum AthleTech.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AthleTech-Android-arm64
+          path: |
+            AthleTech.apk
+            SHA256SUMS
+          retention-days: 14
