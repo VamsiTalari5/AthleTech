@@ -4,6 +4,12 @@ Android field tests for athletes. A React Native client processes video locally 
 
 Based on the Expo fitness-app prototype and the local AthleTech Android pose module. This project uses a separate application ID and database. No legacy accounts or recordings are imported.
 
+## Interview demo
+
+Choose **Try offline demo** to explore a sample journal. Start a test, review the estimate and save a temporary result. Exit clears attempts. No API or login is required for this path. The cloud profile controls appear only in builds configured with an HTTPS API origin.
+
+[ARM64 APK builds](https://github.com/VamsiTalari5/AthleTech/actions/workflows/apk.yml) · [Presentation assets](https://github.com/VamsiTalari5/AthleTech/tree/main/docs)
+
 ## Start here
 
 - [Installation, architecture diagram and field validation](docs/guide.md)

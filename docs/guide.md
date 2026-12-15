@@ -2,7 +2,17 @@
 
 Use Node 22, Python 3.12, JDK 17 and an Android SDK with API 36. Run commands at the repository root. The Android native module requires a development build. Expo Go cannot load it.
 
-## API
+## Interview APK
+
+In GitHub Actions open Interview APK, choose a successful run and download the AthleTech-Android-arm64 artifact. Extract it and compare the SHA256SUMS entry with the output of Get-FileHash AthleTech.apk on Windows. It is a demonstration build signed with the generated development key. It is unsuitable for Play distribution. An upgrade signed by another key will require uninstalling the prior demo build.
+
+## Railway and Neon
+
+Create a free Neon PostgreSQL database. In Railway deploy the GitHub repository using the root railway.json, store the pooled TLS connection string as the private DATABASE_URL service variable and enable main branch deployments. Keep secrets out of source and mobile environment variables. Generate the service HTTPS domain and verify /health returns ok. Save just the public HTTPS origin as GitHub Actions repository variable EXPO_PUBLIC_API_URL, then dispatch Interview APK again. Test a throwaway login and confirm history survives a restart. The API creates new tables on first startup. No legacy SQLite accounts are imported.
+
+## Local API
+
+Set DATABASE_URL to a development PostgreSQL URL and TEST_DATABASE_URL to a separate empty disposable PostgreSQL database. Tests insert accounts. Recreate the test database for each run.
 
 ```sh
 python -m venv .venv
@@ -16,7 +26,7 @@ Alternatively run the container.
 
 ```sh
 docker build -f api/Dockerfile -t athletech-api .
-docker run --rm -p 127.0.0.1:8000:8000 -v athlete-data:/data athletech-api
+docker run --rm -p 127.0.0.1:8000:8000 -e DATABASE_URL athletech-api
 ```
 
 Put a trusted HTTPS reverse proxy in front of port 8000. For development, a temporary HTTPS tunnel can forward to the local API. Use test accounts only. Visit /docs on the API host to inspect the schema. Set EXPO_PUBLIC_API_URL in a local .env file to the complete HTTPS origin without /docs. Never put credentials in EXPO_PUBLIC variables.
@@ -44,7 +54,7 @@ flowchart TD
   E --> H[Review score]
   G --> H
   H --> I[FastAPI over HTTPS]
-  I --> J[(SQLite)]
+  I --> J[(PostgreSQL)]
   J --> K[Authorized result history]
   K --> L[Local trend coach]
 ```
@@ -65,4 +75,4 @@ The trend coach uses three historical neighbors with the most similar relative c
 
 ## Release checklist
 
-Test denied permissions, interrupted recordings, network failures, empty history, two accounts, sign-out and expired tokens. Test an Android release build on representative hardware. Add rate limiting, recovery and deletion flows, data retention controls and independent calibration before a public deployment. Scores are client-reported and unsuitable for verified competition rankings. SQLite is intended for a single API instance with persistent storage.
+Test denied permissions, interrupted recordings, network failures, empty history, two accounts, sign-out and expired tokens. Test an Android release build on representative hardware. Add rate limiting, recovery and deletion flows, data retention controls and independent calibration before a public deployment. Scores are client-reported and unsuitable for verified competition rankings. Use a dedicated PostgreSQL role for the demo and avoid collecting real athlete information.

@@ -2,10 +2,10 @@
 
 ## Resume entry
 
-**AthleTech — Android sports assessment prototype** · React Native, Expo, Kotlin, TensorFlow Lite, FastAPI, SQLite
+**AthleTech — Android sports assessment prototype** · React Native, Expo, Kotlin, TensorFlow Lite, FastAPI, PostgreSQL
 
 - Integrated MoveNet Lightning with an Android video pipeline to estimate jump height, count exercise repetitions and time shuttle runs without uploading recordings.
-- Built athlete-specific result history, GPS distance tracking and a nearest-neighbor trend coach. Added 13 synthetic tests for movement calculations and progress summaries.
+- Built athlete-specific result history, GPS distance tracking and a nearest-neighbor trend coach. Added 14 synthetic tests for movement calculations and progress summaries.
 
 Use these bullets only for work you can demonstrate and explain. Credit the earlier team prototype and describe your contribution and AI-assisted development accurately. Avoid accuracy or user-count claims without evidence.
 
@@ -27,4 +27,4 @@ Use these bullets only for work you can demonstrate and explain. Credit the earl
 
 ## Demo
 
-Create a test account. Record a side-view push-up, inspect the count and save it. Repeat to show the change. Sign in as a second account and show that its journal is empty. Run the tests and explain one deliberately rejected trial.
+Open the offline demo and point out the sample labels. For the cloud build, create a test account. Record a side-view push-up, inspect the count and save it. Repeat to show the change. Sign in as a second account and show that its journal is empty. Run the tests and explain one deliberately rejected trial.
