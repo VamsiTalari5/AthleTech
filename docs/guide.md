@@ -4,11 +4,11 @@ Use Node 22, Python 3.12, JDK 17 and an Android SDK with API 36. Run commands at
 
 ## Interview APK
 
-In GitHub Actions open Interview APK, choose a successful run and download the AthleTech-Android-arm64 artifact. Extract it and compare the SHA256SUMS entry with the output of Get-FileHash AthleTech.apk on Windows. It is a demonstration build signed with the generated development key. It is unsuitable for Play distribution. An upgrade signed by another key will require uninstalling the prior demo build.
+In GitHub Actions open Interview APK, choose a successful run and download the AthleTech-Android-arm64 artifact. Extract it and compare the SHA256SUMS entry with the output of Get-FileHash AthleTech.apk on Windows. The workflow retains artifacts for 14 days. To rebuild, run Interview APK manually. It is a demonstration build signed with the generated development key. It is unsuitable for Play distribution. An upgrade signed by another key will require uninstalling the prior demo build.
 
 ## Railway and Neon
 
-Create a free Neon PostgreSQL database. In Railway deploy the GitHub repository using the root railway.json, store the pooled TLS connection string as the private DATABASE_URL service variable and enable main branch deployments. Keep secrets out of source and mobile environment variables. Generate the service HTTPS domain and verify /health returns ok. Save just the public HTTPS origin as GitHub Actions repository variable EXPO_PUBLIC_API_URL, then dispatch Interview APK again. Test a throwaway login and confirm history survives a restart. The API creates new tables on first startup. No legacy SQLite accounts are imported.
+Create a free Neon PostgreSQL database. In Railway connect only the AthleTech GitHub repository and select main. Leave the root directory at the repository root. Under Builder choose Dockerfile and set the path to /api/Dockerfile. Set Healthcheck Path to /health and enable Serverless for light demo traffic. Store the pooled TLS connection string as the private DATABASE_URL service variable. Use the dashboard settings because new services cannot opt into legacy Config as Code. Keep secrets out of source and mobile environment variables. Generate the service HTTPS domain and verify /health returns ok. Save just the public HTTPS origin as GitHub Actions repository variable EXPO_PUBLIC_API_URL, then dispatch Interview APK again. Test a throwaway login and confirm history survives a restart. The API creates new tables on first startup. No legacy SQLite accounts are imported.
 
 ## Local API
 
