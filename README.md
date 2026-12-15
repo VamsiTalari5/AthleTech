@@ -3,3 +3,20 @@
 Android field tests for athletes. A React Native client processes video locally with MoveNet and records measurements in a per-athlete journal. See docs/guide.md for setup, architecture, validation and limitations.
 
 Based on the Expo fitness-app prototype and the local AthleTech Android pose module. This project uses a separate application ID and database. No legacy accounts or recordings are imported.
+
+## Start here
+
+- [Installation, architecture diagram and field validation](docs/guide.md)
+- [Résumé entry, interview questions and demo](docs/interview.md)
+- [Automated checks](../../actions)
+
+| Assessment | Output |
+| --- | --- |
+| Vertical jump | Estimated height in cm |
+| Sit-ups and push-ups | Complete repetitions |
+| Shuttle | Out-and-back time in seconds |
+| 12-minute run | Foreground GPS distance in meters |
+
+Run `node --test tests/*.test.mjs` with Node 22 for the synthetic tests. For the app, configure the API and build the Android client as described in the guide. This is a development prototype. Device validation is outstanding.
+
+MoveNet Lightning is distributed with its [notice](modules/athletech-pose/android/src/main/assets/movenet-NOTICE.txt) and [Apache 2.0 license](modules/athletech-pose/android/src/main/assets/movenet-LICENSE.txt).
