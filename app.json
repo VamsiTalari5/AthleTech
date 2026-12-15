@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "AthleTech",
+    "slug": "athletech",
+    "orientation": "portrait",
+    "android": {
+      "package": "com.vamsitalari.athletech"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-location"
+    ]
+  }
+}

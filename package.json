@@ -1,0 +1,19 @@
+{
+  "name": "athletech",
+  "private": true,
+  "version": "1.0.0",
+  "main": "expo/AppEntry.js",
+  "scripts": {
+    "android": "expo run:android",
+    "start": "expo start",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "expo": "~54.0.10",
+    "react": "19.1.0",
+    "react-native": "0.81.4",
+    "expo-camera": "~17.0.8",
+    "expo-location": "~19.0.7",
+    "@react-native-async-storage/async-storage": "2.2.0"
+  }
+}
