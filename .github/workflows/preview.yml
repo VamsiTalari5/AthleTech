@@ -1,0 +1,49 @@
+name: Capture offline journal
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/preview.yml','scripts/walkthrough.cjs']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install chromium
+      - run: npx expo export --platform web
+      - run: |
+          python -m http.server 8111 --bind 127.0.0.1 --directory dist &
+          node scripts/walkthrough.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: |
+            docs/*.png
+            docs/walkthrough.webm
+  publish:
+    needs: preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview
+          path: docs
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/welcome.png docs/journal.png docs/walkthrough.webm
+          git diff --cached --quiet || git commit -m 'Capture the offline journal with labeled sample scores'
+          git push origin HEAD:main
